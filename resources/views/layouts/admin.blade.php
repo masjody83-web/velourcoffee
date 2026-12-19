@@ -11,9 +11,12 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-[#F7F1E8] text-[#261710] font-sans antialiased">
-<div class="min-h-screen flex">
-    {{-- Sidebar --}}
-    <aside class="w-64 bg-[#261710] text-[#EFE5D8] flex flex-col shrink-0">
+<div class="min-h-screen flex relative">
+    {{-- Mobile Backdrop --}}
+    <div id="admin-backdrop" onclick="toggleAdminSidebar()" class="hidden fixed inset-0 z-30 bg-black/50 md:hidden"></div>
+
+    {{-- Sidebar (Desktop & iPad fixed, Mobile drawer) --}}
+    <aside id="admin-sidebar" class="fixed md:static inset-y-0 left-0 z-40 w-64 bg-[#261710] text-[#EFE5D8] flex flex-col shrink-0 -translate-x-full md:translate-x-0 transition-transform duration-200">
         <div class="h-20 px-6 flex items-center gap-3 border-b border-white/10">
             <div class="w-9 h-9 rounded-full bg-[#C48B52]/20 border border-[#C48B52]/60 flex items-center justify-center text-[#E6C594]">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -74,12 +77,19 @@
 
     {{-- Main Content --}}
     <main class="flex-1 min-w-0">
-        <header class="h-20 bg-white border-b border-[#E2D3BF]/70 px-8 flex items-center justify-between">
-            <h1 class="font-serif text-2xl font-bold text-[#261710]">@yield('heading', 'Dashboard')</h1>
-            <span class="text-xs font-medium text-[#4F3326]/75">{{ now()->translatedFormat('l, d F Y') }}</span>
+        <header class="h-16 md:h-20 bg-white border-b border-[#E2D3BF]/70 px-4 sm:px-6 md:px-8 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <button type="button" onclick="toggleAdminSidebar()" class="md:hidden p-2 rounded-lg text-[#261710] hover:bg-[#F7F1E8] cursor-pointer" aria-label="Menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+                <h1 class="font-serif text-lg sm:text-xl md:text-2xl font-bold text-[#261710] truncate">@yield('heading', 'Dashboard')</h1>
+            </div>
+            <span class="hidden sm:inline text-xs font-medium text-[#4F3326]/75">{{ now()->translatedFormat('l, d F Y') }}</span>
         </header>
 
-        <div class="p-8">
+        <div class="p-4 sm:p-6 md:p-8">
             @if (session('success'))
                 <div class="mb-6 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-800">
                     {{ session('success') }}
@@ -96,5 +106,11 @@
     </main>
 </div>
 @stack('scripts')
+<script>
+    function toggleAdminSidebar() {
+        document.getElementById('admin-sidebar').classList.toggle('-translate-x-full');
+        document.getElementById('admin-backdrop').classList.toggle('hidden');
+    }
+</script>
 </body>
 </html>

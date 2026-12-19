@@ -4,8 +4,8 @@
 @section('heading', 'Kelola Akun Admin & Kasir')
 
 @section('content')
-<div class="grid lg:grid-cols-12 gap-8 items-start">
-    <div class="lg:col-span-4 bg-white rounded-2xl border border-[#E2D3BF]/70 p-6 shadow-sm">
+<div class="grid md:grid-cols-12 gap-6 lg:gap-8 items-start">
+    <div class="md:col-span-5 lg:col-span-4 bg-white rounded-2xl border border-[#E2D3BF]/70 p-6 shadow-sm">
         <h2 class="font-serif text-lg font-bold text-[#261710] mb-4">Tambah Akun Staf</h2>
         <form method="POST" action="{{ route('admin.users.store') }}" class="space-y-4">
             @csrf
@@ -34,7 +34,7 @@
         </form>
     </div>
 
-    <div class="lg:col-span-8 bg-white rounded-2xl border border-[#E2D3BF]/70 shadow-sm overflow-hidden">
+    <div class="md:col-span-7 lg:col-span-8 bg-white rounded-2xl border border-[#E2D3BF]/70 shadow-sm overflow-hidden">
         <div class="px-6 py-4 border-b border-[#E2D3BF]/70">
             <h2 class="font-serif text-lg font-bold text-[#261710]">Daftar Staf ({{ $users->count() }})</h2>
         </div>

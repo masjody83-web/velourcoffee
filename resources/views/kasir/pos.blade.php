@@ -34,10 +34,10 @@
         </div>
     @endif
 
-    {{-- Main Split Layout --}}
-    <div class="flex-1 grid lg:grid-cols-12 gap-6 p-6">
+    {{-- Main Split Layout (iPad & Desktop side-by-side, Mobile stacked) --}}
+    <div class="flex-1 grid md:grid-cols-12 gap-4 sm:gap-6 p-4 sm:p-6">
         {{-- Left: Menu Catalog --}}
-        <div class="lg:col-span-7 xl:col-span-8 flex flex-col gap-4">
+        <div class="md:col-span-7 lg:col-span-8 flex flex-col gap-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex flex-wrap gap-2">
                     <button type="button" onclick="filterPos('all', this)" class="pos-cat px-4 py-2 rounded-full text-xs font-semibold bg-[#261710] text-white cursor-pointer">All</button>
@@ -49,7 +49,7 @@
                        class="rounded-full border border-[#E2D3BF] bg-white px-4 py-2 text-xs w-48 focus:border-[#C48B52] focus:outline-none">
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-4" id="pos-menu-grid">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4" id="pos-menu-grid">
                 @foreach ($menus as $menu)
                     <button type="button"
                             data-cat="{{ $menu->category->slug }}"
@@ -65,7 +65,7 @@
         </div>
 
         {{-- Right: Order Panel & Active Queue --}}
-        <div class="lg:col-span-5 xl:col-span-4 bg-white rounded-3xl border border-[#E2D3BF]/80 shadow-lg flex flex-col overflow-hidden">
+        <div class="md:col-span-5 lg:col-span-4 bg-white rounded-3xl border border-[#E2D3BF]/80 shadow-lg flex flex-col overflow-hidden">
             {{-- Panel Tabs --}}
             <div class="grid grid-cols-2 bg-[#EFE5D8]/70 p-1.5 gap-1">
                 <button type="button" id="btn-tab-pos" onclick="switchPosTab('pos')" class="py-2 rounded-2xl text-xs font-bold bg-[#261710] text-white cursor-pointer">

@@ -3,9 +3,9 @@
 @section('title', 'Login Portal — Velour Coffee')
 
 @section('content')
-<div class="min-h-screen flex flex-col lg:flex-row bg-[#1B0F0A]">
+<div class="min-h-screen flex flex-col md:flex-row bg-[#1B0F0A]">
     {{-- Left Brand Showcase --}}
-    <div class="hidden lg:flex lg:w-1/2 relative overflow-hidden items-end p-12 bg-[#261710]">
+    <div class="hidden md:flex md:w-1/2 relative overflow-hidden items-end p-8 lg:p-12 bg-[#261710]">
         <img src="{{ asset('images/hero-barista.jpg') }}" alt="Velour Coffee Barista"
              class="absolute inset-0 w-full h-full object-cover opacity-55">
         <div class="absolute inset-0 bg-gradient-to-t from-[#1B0F0A] via-[#1B0F0A]/50 to-transparent"></div>

@@ -20,21 +20,21 @@
             </div>
         </a>
 
-        {{-- Navigation Links --}}
-        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-[#EFE5D8]/85">
-            <a href="#home" class="text-[#C48B52] hover:text-[#E6C594] transition">Home</a>
-            <a href="#about" class="hover:text-[#E6C594] transition">About Us</a>
-            <a href="#menu" class="hover:text-[#E6C594] transition">Menu</a>
-            <a href="#gallery" class="hover:text-[#E6C594] transition">Gallery</a>
-            <a href="#testimonials" class="hover:text-[#E6C594] transition">Testimonials</a>
-            <a href="#kritik-saran" class="hover:text-[#E6C594] transition">Kritik &amp; Saran</a>
-            <a href="#contact" class="hover:text-[#E6C594] transition">Contact</a>
+        {{-- Navigation Links (Visible on iPad & Desktop: md+) --}}
+        <nav class="hidden md:flex items-center gap-4 lg:gap-7 text-xs lg:text-sm font-medium text-[#EFE5D8]/85">
+            <a href="#home" class="text-[#C48B52] hover:text-[#E6C594] transition whitespace-nowrap">Home</a>
+            <a href="#about" class="hover:text-[#E6C594] transition whitespace-nowrap">About Us</a>
+            <a href="#menu" class="hover:text-[#E6C594] transition whitespace-nowrap">Menu</a>
+            <a href="#gallery" class="hover:text-[#E6C594] transition whitespace-nowrap">Gallery</a>
+            <a href="#testimonials" class="hover:text-[#E6C594] transition whitespace-nowrap">Testimonials</a>
+            <a href="#kritik-saran" class="hover:text-[#E6C594] transition whitespace-nowrap">Kritik &amp; Saran</a>
+            <a href="#contact" class="hover:text-[#E6C594] transition whitespace-nowrap">Contact</a>
         </nav>
 
         {{-- Right Actions --}}
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 sm:gap-3">
             {{-- Cart Button --}}
-            <button type="button" onclick="openCartModal()" class="relative p-2.5 rounded-full text-[#EFE5D8] hover:bg-white/10 transition cursor-pointer" title="Keranjang Pesanan">
+            <button type="button" onclick="openCartModal()" class="relative p-2 sm:p-2.5 rounded-full text-[#EFE5D8] hover:bg-white/10 transition cursor-pointer" title="Keranjang Pesanan">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
                 </svg>
@@ -44,27 +44,56 @@
             {{-- Staff Login Links --}}
             @auth
                 <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('kasir.pos') }}"
-                   class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#E6C594]/35 text-xs font-semibold text-[#E6C594] hover:bg-white/10 transition">
+                   class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-[#E6C594]/35 text-xs font-semibold text-[#E6C594] hover:bg-white/10 transition whitespace-nowrap">
                     {{ auth()->user()->isAdmin() ? 'Dashboard Admin' : 'Kasir POS' }}
                 </a>
             @else
-                <div class="hidden sm:flex items-center gap-1.5">
+                <div class="hidden md:flex items-center gap-1">
                     <a href="{{ route('login', ['portal' => 'admin']) }}"
-                       class="px-3 py-2 rounded-full text-xs font-medium text-[#EFE5D8]/80 hover:text-[#E6C594] transition">
+                       class="px-2.5 py-1.5 rounded-full text-xs font-medium text-[#EFE5D8]/80 hover:text-[#E6C594] transition">
                         Admin
                     </a>
                     <span class="text-white/20">|</span>
                     <a href="{{ route('login', ['portal' => 'kasir']) }}"
-                       class="px-3 py-2 rounded-full text-xs font-medium text-[#EFE5D8]/80 hover:text-[#E6C594] transition">
+                       class="px-2.5 py-1.5 rounded-full text-xs font-medium text-[#EFE5D8]/80 hover:text-[#E6C594] transition">
                         Kasir
                     </a>
                 </div>
             @endauth
 
             <button type="button" onclick="openCartModal()"
-                    class="px-5 py-2.5 rounded-full bg-[#C48B52] hover:bg-[#AD753D] text-white text-sm font-semibold transition shadow-lg shadow-black/20 cursor-pointer">
+                    class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#C48B52] hover:bg-[#AD753D] text-white text-xs sm:text-sm font-semibold transition shadow-lg shadow-black/20 cursor-pointer whitespace-nowrap">
                 Pesan Online
             </button>
+
+            {{-- Mobile Hamburger (< md) --}}
+            <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-[#EFE5D8] hover:bg-white/10 cursor-pointer" aria-label="Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    {{-- Mobile Dropdown Menu --}}
+    <div id="mobile-menu" class="hidden md:hidden bg-[#1B0F0A] border-t border-white/10 px-4 py-4 space-y-2 text-sm text-[#EFE5D8]">
+        <a href="#home" onclick="toggleMobileMenu()" class="block py-2 text-[#C48B52] font-medium">Home</a>
+        <a href="#about" onclick="toggleMobileMenu()" class="block py-2 hover:text-[#E6C594]">About Us</a>
+        <a href="#menu" onclick="toggleMobileMenu()" class="block py-2 hover:text-[#E6C594]">Menu</a>
+        <a href="#gallery" onclick="toggleMobileMenu()" class="block py-2 hover:text-[#E6C594]">Gallery</a>
+        <a href="#testimonials" onclick="toggleMobileMenu()" class="block py-2 hover:text-[#E6C594]">Testimonials</a>
+        <a href="#kritik-saran" onclick="toggleMobileMenu()" class="block py-2 hover:text-[#E6C594]">Kritik &amp; Saran</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 hover:text-[#E6C594]">Contact</a>
+        <div class="pt-3 mt-2 border-t border-white/10 flex items-center gap-3">
+            @auth
+                <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('kasir.pos') }}"
+                   class="px-4 py-2 rounded-full bg-[#C48B52] text-white text-xs font-semibold">
+                    {{ auth()->user()->isAdmin() ? 'Dashboard Admin' : 'Kasir POS' }}
+                </a>
+            @else
+                <a href="{{ route('login', ['portal' => 'admin']) }}" class="px-4 py-2 rounded-full border border-white/20 text-xs font-semibold">Login Admin</a>
+                <a href="{{ route('login', ['portal' => 'kasir']) }}" class="px-4 py-2 rounded-full border border-[#C48B52] text-[#E6C594] text-xs font-semibold">Login Kasir</a>
+            @endauth
         </div>
     </div>
 </header>
@@ -72,33 +101,33 @@
 {{-- Hero Section --}}
 <section id="home" class="relative bg-[#261710] text-[#F7F1E8] overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-12 items-center min-h-[560px] lg:min-h-[620px]">
+        <div class="grid md:grid-cols-12 items-center min-h-[500px] md:min-h-[560px] lg:min-h-[620px]">
             {{-- Left Copy --}}
-            <div class="lg:col-span-6 py-16 lg:py-24 relative z-10">
-                <h1 class="font-serif text-4xl sm:text-5xl lg:text-[56px] font-bold leading-[1.12] tracking-tight mb-5">
+            <div class="md:col-span-6 py-12 sm:py-16 lg:py-24 relative z-10">
+                <h1 class="font-serif text-3xl sm:text-4xl md:text-[42px] lg:text-[56px] font-bold leading-[1.12] tracking-tight mb-4 sm:mb-5">
                     Nikmati Kopi<br>
                     Terbaik <span class="italic font-medium text-[#C48B52]">Setiap Hari</span>
                 </h1>
-                <p class="text-base sm:text-lg font-medium text-[#E6C594] mb-3">
+                <p class="text-sm sm:text-base lg:text-lg font-medium text-[#E6C594] mb-3">
                     Velour Coffee — Crafting Warmth and Premium Flavor in Every Cup
                 </p>
-                <p class="text-sm sm:text-base text-[#EFE5D8]/80 max-w-lg leading-relaxed mb-8">
+                <p class="text-xs sm:text-sm lg:text-base text-[#EFE5D8]/80 max-w-lg leading-relaxed mb-7 sm:mb-8">
                     Kopi premium dengan biji pilihan Nusantara dan suasana hangat yang membuat setiap momen lebih istimewa.
                 </p>
 
-                <div class="flex flex-wrap items-center gap-4 mb-10">
+                <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-8 sm:mb-10">
                     <a href="#menu"
-                       class="px-7 py-3.5 rounded-full bg-[#C48B52] hover:bg-[#AD753D] text-white text-sm font-semibold transition shadow-lg shadow-black/25">
+                       class="px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#C48B52] hover:bg-[#AD753D] text-white text-xs sm:text-sm font-semibold transition shadow-lg shadow-black/25">
                         Lihat Menu
                     </a>
                     <a href="#kritik-saran"
-                       class="px-7 py-3.5 rounded-full border border-[#C48B52]/70 hover:bg-[#C48B52]/15 text-[#E6C594] text-sm font-semibold transition">
+                       class="px-6 sm:px-7 py-3 sm:py-3.5 rounded-full border border-[#C48B52]/70 hover:bg-[#C48B52]/15 text-[#E6C594] text-xs sm:text-sm font-semibold transition">
                         Beri Masukan
                     </a>
                 </div>
 
                 {{-- Feature Badges --}}
-                <div class="flex flex-wrap items-center gap-6 text-xs sm:text-sm text-[#EFE5D8]/85 pt-2 border-t border-white/10">
+                <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm text-[#EFE5D8]/85 pt-3 border-t border-white/10">
                     <span class="inline-flex items-center gap-2">
                         <span class="w-2 h-2 rounded-full bg-[#C48B52]"></span>
                         100% Arabica
@@ -115,37 +144,37 @@
             </div>
 
             {{-- Right Barista Image --}}
-            <div class="lg:col-span-6 relative h-80 sm:h-96 lg:h-[620px] -mx-4 sm:-mx-6 lg:mx-0">
+            <div class="md:col-span-6 relative h-72 sm:h-80 md:h-[560px] lg:h-[620px] -mx-4 sm:-mx-6 md:mx-0">
                 <img src="{{ asset('images/hero-barista.jpg') }}" alt="Barista menuangkan latte art di Velour Coffee"
                      class="w-full h-full object-cover object-center">
-                <div class="hidden lg:block absolute inset-y-0 left-0 w-40 bg-gradient-to-r from-[#261710] to-transparent"></div>
-                <div class="lg:hidden absolute inset-0 bg-gradient-to-t from-[#261710] via-transparent to-[#261710]/60"></div>
+                <div class="hidden md:block absolute inset-y-0 left-0 w-32 lg:w-40 bg-gradient-to-r from-[#261710] to-transparent"></div>
+                <div class="md:hidden absolute inset-0 bg-gradient-to-t from-[#261710] via-transparent to-[#261710]/60"></div>
             </div>
         </div>
     </div>
 </section>
 
 {{-- About Us Section --}}
-<section id="about" class="py-20 lg:py-28 bg-[#F7F1E8]">
+<section id="about" class="py-16 md:py-24 bg-[#F7F1E8]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div class="grid md:grid-cols-12 gap-10 lg:gap-16 items-center">
             {{-- Text --}}
-            <div class="lg:col-span-6">
+            <div class="md:col-span-6">
                 <p class="text-xs font-bold uppercase tracking-[0.22em] text-[#C48B52] mb-2">About Us</p>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#261710] leading-tight mb-8">
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#261710] leading-tight mb-6 sm:mb-8">
                     Tentang Kami —<br>Cerita Kami &amp; Visi
                 </h2>
 
-                <div class="space-y-6">
+                <div class="space-y-5 sm:space-y-6">
                     <div>
-                        <h3 class="font-serif text-xl font-semibold text-[#261710] mb-2">Cerita Kami</h3>
-                        <p class="text-[#4F3326]/85 leading-relaxed">
+                        <h3 class="font-serif text-lg sm:text-xl font-semibold text-[#261710] mb-2">Cerita Kami</h3>
+                        <p class="text-sm sm:text-base text-[#4F3326]/85 leading-relaxed">
                             Velour Coffee berdiri dari kecintaan terhadap kopi berkualitas tinggi dan pengalaman ngopi yang berkesan. Setiap cangkir kami seduh dengan biji pilihan dari petani Nusantara untuk menghadirkan kehangatan di setiap tegukan.
                         </p>
                     </div>
                     <div>
-                        <h3 class="font-serif text-xl font-semibold text-[#261710] mb-2">Visi</h3>
-                        <p class="text-[#4F3326]/85 leading-relaxed">
+                        <h3 class="font-serif text-lg sm:text-xl font-semibold text-[#261710] mb-2">Visi</h3>
+                        <p class="text-sm sm:text-base text-[#4F3326]/85 leading-relaxed">
                             Menjadi coffee shop premium pilihan utama pecinta kopi, dengan menghadirkan ruang yang nyaman untuk bekerja, berbincang, dan menikmati cita rasa autentik.
                         </p>
                     </div>
@@ -153,13 +182,13 @@
             </div>
 
             {{-- Tilted Photo Cards --}}
-            <div class="lg:col-span-6 relative flex items-center justify-center py-6">
-                <div class="relative w-full max-w-md h-80 sm:h-96">
+            <div class="md:col-span-6 relative flex items-center justify-center py-6">
+                <div class="relative w-full max-w-sm lg:max-w-md h-72 sm:h-80 lg:h-96">
                     <div class="absolute inset-4 rounded-3xl bg-[#EFE5D8] -rotate-3"></div>
-                    <div class="absolute left-2 top-6 w-56 sm:w-64 h-64 sm:h-72 rounded-2xl overflow-hidden bg-white p-2 shadow-xl -rotate-6 z-10">
+                    <div class="absolute left-2 top-4 sm:top-6 w-44 sm:w-52 lg:w-64 h-52 sm:h-60 lg:h-72 rounded-2xl overflow-hidden bg-white p-2 shadow-xl -rotate-6 z-10">
                         <img src="{{ asset('images/about-pourover.jpg') }}" alt="Manual Brew V60" class="w-full h-full object-cover rounded-xl">
                     </div>
-                    <div class="absolute right-2 bottom-2 w-56 sm:w-64 h-64 sm:h-72 rounded-2xl overflow-hidden bg-white p-2 shadow-xl rotate-3 z-20">
+                    <div class="absolute right-2 bottom-2 w-44 sm:w-52 lg:w-64 h-52 sm:h-60 lg:h-72 rounded-2xl overflow-hidden bg-white p-2 shadow-xl rotate-3 z-20">
                         <img src="{{ asset('images/about-interior.jpg') }}" alt="Interior Velour Coffee" class="w-full h-full object-cover rounded-xl">
                     </div>
                 </div>
@@ -169,29 +198,29 @@
 </section>
 
 {{-- Menu Favorit Kami Section --}}
-<section id="menu" class="py-20 lg:py-24 bg-[#FCFAF7] border-y border-[#E2D3BF]/50">
+<section id="menu" class="py-16 md:py-24 bg-[#FCFAF7] border-y border-[#E2D3BF]/50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-10">
+        <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
             <p class="text-xs font-bold uppercase tracking-[0.22em] text-[#C48B52] mb-2">Menu Kami</p>
             <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#261710]">Menu Favorit Kami</h2>
         </div>
 
         {{-- Category Filter Pills --}}
-        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12" id="menu-filters">
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-10 sm:mb-12" id="menu-filters">
             <button type="button" data-category="all"
-                    class="filter-pill px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-[#261710] text-[#F7F1E8] cursor-pointer">
+                    class="filter-pill px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-[#261710] text-[#F7F1E8] cursor-pointer">
                 All
             </button>
             @foreach ($categories as $category)
                 <button type="button" data-category="{{ $category->slug }}"
-                        class="filter-pill px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-white border border-[#E2D3BF] text-[#4F3326] hover:border-[#C48B52] cursor-pointer">
+                        class="filter-pill px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-white border border-[#E2D3BF] text-[#4F3326] hover:border-[#C48B52] cursor-pointer">
                     {{ $category->name }}
                 </button>
             @endforeach
         </div>
 
-        {{-- Menu Grid --}}
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="menu-grid">
+        {{-- Menu Grid (2 cols on mobile, 4 cols on iPad & Desktop) --}}
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6" id="menu-grid">
             @foreach ($menus as $menu)
                 <div class="menu-card group bg-white rounded-2xl border border-[#E2D3BF]/70 p-4 shadow-sm hover:shadow-xl hover:shadow-[#261710]/5 transition flex flex-col"
                      data-category="{{ $menu->category->slug }}">
@@ -223,38 +252,38 @@
 </section>
 
 {{-- Gallery & Testimonials Section --}}
-<section id="gallery" class="py-20 lg:py-24 bg-[#F7F1E8]">
+<section id="gallery" class="py-16 md:py-24 bg-[#F7F1E8]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12">
+        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
             <p class="text-xs font-bold uppercase tracking-[0.22em] text-[#C48B52] mb-2">Gallery &amp; Testimonials</p>
             <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#261710]">Galeri &amp; Testimoni Pelanggan</h2>
         </div>
 
-        <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="grid md:grid-cols-12 gap-8 items-start">
             {{-- Photo Collage --}}
-            <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-4">
-                <div class="col-span-2 sm:col-span-2 row-span-2 rounded-2xl overflow-hidden shadow-md h-64 sm:h-80">
+            <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+                <div class="col-span-2 row-span-2 rounded-2xl overflow-hidden shadow-md h-56 sm:h-72 lg:h-80">
                     <img src="{{ asset('images/about-interior.jpg') }}" alt="Suasana Velour Coffee" class="w-full h-full object-cover hover:scale-105 transition duration-500">
                 </div>
-                <div class="rounded-2xl overflow-hidden shadow-md h-36 sm:h-[152px]">
+                <div class="rounded-2xl overflow-hidden shadow-md h-28 sm:h-36 lg:h-[152px]">
                     <img src="{{ asset('images/menu/latte.jpg') }}" alt="Latte Art" class="w-full h-full object-cover hover:scale-105 transition duration-500">
                 </div>
-                <div class="rounded-2xl overflow-hidden shadow-md h-36 sm:h-[152px]">
+                <div class="rounded-2xl overflow-hidden shadow-md h-28 sm:h-36 lg:h-[152px]">
                     <img src="{{ asset('images/about-pourover.jpg') }}" alt="Manual Brew" class="w-full h-full object-cover hover:scale-105 transition duration-500">
                 </div>
-                <div class="rounded-2xl overflow-hidden shadow-md h-36">
+                <div class="rounded-2xl overflow-hidden shadow-md h-28 sm:h-36">
                     <img src="{{ asset('images/menu/cappuccino.jpg') }}" alt="Cappuccino" class="w-full h-full object-cover hover:scale-105 transition duration-500">
                 </div>
-                <div class="rounded-2xl overflow-hidden shadow-md h-36">
+                <div class="rounded-2xl overflow-hidden shadow-md h-28 sm:h-36">
                     <img src="{{ asset('images/menu/croissant.jpg') }}" alt="Butter Croissant" class="w-full h-full object-cover hover:scale-105 transition duration-500">
                 </div>
-                <div class="rounded-2xl overflow-hidden shadow-md h-36">
+                <div class="rounded-2xl overflow-hidden shadow-md h-28 sm:h-36 col-span-2 sm:col-span-1">
                     <img src="{{ asset('images/hero-barista.jpg') }}" alt="Barista Velour" class="w-full h-full object-cover hover:scale-105 transition duration-500">
                 </div>
             </div>
 
             {{-- Testimonials --}}
-            <div id="testimonials" class="lg:col-span-5 space-y-4">
+            <div id="testimonials" class="md:col-span-5 space-y-4">
                 @forelse ($testimonials as $item)
                     <div class="bg-white rounded-2xl border border-[#E2D3BF]/70 p-5 shadow-sm">
                         <div class="flex items-center justify-between mb-2">
@@ -280,11 +309,11 @@
 </section>
 
 {{-- Contact & Kritik & Saran Section --}}
-<section id="contact" class="py-20 lg:py-24 bg-[#EFE5D8]/60 border-t border-[#E2D3BF]/60">
+<section id="contact" class="py-16 md:py-24 bg-[#EFE5D8]/60 border-t border-[#E2D3BF]/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <div class="grid md:grid-cols-12 gap-8 lg:gap-10 items-start">
             {{-- Contact Info & Map --}}
-            <div class="lg:col-span-5 space-y-6">
+            <div class="md:col-span-5 space-y-6">
                 <div>
                     <p class="text-xs font-bold uppercase tracking-[0.22em] text-[#C48B52] mb-2">Hubungi Kami</p>
                     <h2 class="font-serif text-3xl font-bold text-[#261710]">Kunjungi Velour Coffee</h2>
@@ -340,7 +369,7 @@
             </div>
 
             {{-- Kritik & Saran Form --}}
-            <div id="kritik-saran" class="lg:col-span-7 bg-white rounded-3xl border border-[#E2D3BF]/80 p-8 shadow-lg shadow-[#261710]/5">
+            <div id="kritik-saran" class="md:col-span-7 bg-white rounded-3xl border border-[#E2D3BF]/80 p-6 sm:p-8 shadow-lg shadow-[#261710]/5">
                 <h3 class="font-serif text-2xl font-bold text-[#261710] mb-1">Kritik &amp; Saran</h3>
                 <p class="text-sm text-[#4F3326]/75 mb-6">Masukan Anda membantu kami menyajikan kopi dan pelayanan yang lebih baik.</p>
 
@@ -481,6 +510,10 @@
 
 @push('scripts')
 <script>
+    function toggleMobileMenu() {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
     // Category Filter
     document.querySelectorAll('.filter-pill').forEach(btn => {
         btn.addEventListener('click', () => {

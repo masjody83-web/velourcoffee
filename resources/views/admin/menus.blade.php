@@ -4,9 +4,9 @@
 @section('heading', 'Kelola Menu')
 
 @section('content')
-<div class="grid lg:grid-cols-12 gap-8 items-start">
+<div class="grid md:grid-cols-12 gap-6 lg:gap-8 items-start">
     {{-- Form Tambah Menu --}}
-    <div class="lg:col-span-4 bg-white rounded-2xl border border-[#E2D3BF]/70 p-6 shadow-sm">
+    <div class="md:col-span-5 lg:col-span-4 bg-white rounded-2xl border border-[#E2D3BF]/70 p-6 shadow-sm">
         <h2 class="font-serif text-lg font-bold text-[#261710] mb-4">Tambah Menu Baru</h2>
         <form method="POST" action="{{ route('admin.menus.store') }}" enctype="multipart/form-data" class="space-y-4">
             @csrf
@@ -51,7 +51,7 @@
     </div>
 
     {{-- Daftar Menu --}}
-    <div class="lg:col-span-8 bg-white rounded-2xl border border-[#E2D3BF]/70 shadow-sm overflow-hidden">
+    <div class="md:col-span-7 lg:col-span-8 bg-white rounded-2xl border border-[#E2D3BF]/70 shadow-sm overflow-hidden">
         <div class="px-6 py-4 border-b border-[#E2D3BF]/70">
             <h2 class="font-serif text-lg font-bold text-[#261710]">Daftar Menu ({{ $menus->count() }})</h2>
         </div>
